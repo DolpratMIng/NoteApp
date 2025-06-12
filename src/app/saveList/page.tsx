@@ -53,7 +53,6 @@ export default function SaveList() {
                   onClick={() => setSelectedNote(note)}
                 >
                   <div className="flex justify-between items-center">
-                    {/* {note.title} */}
                     <strong className="text-bold">{note.title}</strong>
                     <button
                       onClick={(e) => {

@@ -1,15 +1,19 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 
 export default function Page() {
   const [noteName, setNoteName] = useState("Untitled Note");
   const [noteContent, setNoteContent] = useState("");
-  const router = useRouter();
+  const router = useRouter(); // allow programmatic navigation between pages.
 
+  // function to save the note
   const handleSaveNote = () => {
+    // check if title and content are empty
     if (noteName.trim() === "" && noteContent.trim() === "") return;
 
+    // Create a new note object
+    // Use a timestamp as a simple unique ID
     const newNote = {
       id: Date.now(), // Use timestamp as a simple unique ID
       title: noteName.trim() || "Untitled Note",
